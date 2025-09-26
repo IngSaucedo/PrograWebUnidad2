@@ -1,0 +1,45 @@
+﻿@model Practica_3.Models.ViewModels.MapaCurricularViewModel
+@{
+    Layout = "Layout";
+}
+
+<h1>
+    <a class="btn" href="javascript: history.back()">&#x25c0; Regresar</a>
+    @Model.nombre
+</h1>
+
+
+
+<h2>@Model.plan</h2>
+<h2>Total de creditos: 360</h2>
+<section class="reticula">
+    <table>
+        <thead>
+            <tr>
+                @foreach(var semestre in Model.Semestre)
+                {
+                    <th>@semestre.nombre</th>
+                }
+
+              
+            </tr>
+        </thead>
+        <tr>
+            @foreach(var semestre in Model.Semestre)
+            {
+                <td>
+                    @foreach(var materia in semestre.materias)
+                    {
+                        <div class="materia">
+                            <span class="clave">@materia.clave</span>
+                            <span class="nombre">@materia.nombre</span>
+                            <span class="tpc">@materia.TPC</span>
+                        </div>
+                    }
+                </td>
+            }
+        </tr>
+
+    </table>
+</section>
+

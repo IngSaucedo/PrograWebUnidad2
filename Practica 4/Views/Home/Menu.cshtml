@@ -1,0 +1,33 @@
+﻿@model Practica_4.Models.ViewModels.MenuViewModel
+@{
+    Layout = "Layout";
+}
+
+<section class="menu3">
+
+    <div>
+        <h1>NUESTRO MENÚ</h1>
+
+        @foreach (var clasificaicon in Model.Clasificacion)
+        {
+            <h3>@clasificaicon.nombre</h3>
+            @foreach (var hamburguesa in clasificaicon.Hamburguesas)
+            {
+                if(hamburguesa.nombre == Model.NombreSeleccionado){
+                    <h2 class="seleccionado"><a href="~/Home/Menu/@hamburguesa.nombre"><span>@hamburguesa.nombre</span> <span class="price">@hamburguesa.precio.ToString("c")</span></a></h2>
+                }else
+                {
+                    <h2><a href="~/Home/Menu/@hamburguesa.nombre"><span>@hamburguesa.nombre</span> <span class="price">@hamburguesa.precio.ToString("c")</span></a></h2>
+
+                }
+            }
+
+        }   
+     
+       
+    </div>
+    <div>
+        <img src="~/hamburguesas/@(Model.id).png" />
+        <p>@Model.Descripcion</p>
+    </div>
+</section>
