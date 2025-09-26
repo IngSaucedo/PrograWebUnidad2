@@ -1,70 +1,37 @@
-﻿@{
+﻿@model List<Practica_5___Tarea.Models.ViewModels.CivilizacionesViewModels>
+@{
     Layout = "Layout";
 }
+<section class="civilizaciones-codice">
+    <h2>Explora las Civilizaciones</h2>
+    <p>Haz clic en cada civilización para conocer su historia y cultura.</p>
 
-<main>
-    <section class="civilizaciones-codice">
-        <h2>Explora las Civilizaciones</h2>
-        <p>Haz clic en cada civilización para conocer su historia y cultura.</p>
+    <div class="decorative-border"></div>
 
-        <div class="decorative-border"></div>
-
-        <div class="cards-grid">
+    <div class="cards-grid">     
+        @foreach (var civilizaciones in Model)
+        {
             <div class="card">
-                <img src="~/imagenes/olmecas.jpg" alt="Olmecas">
+                <img src="~/imagenes/@(civilizaciones.Nombre).jpg" alt="Olmecas">
                 <div class="card-body">
-                    <h3>Olmecas</h3>
+                    <h3>@civilizaciones.Nombre</h3>
                     <button class="btn-toggle-info"><i class="fa-solid fa-chevron-down"></i> Información</button>
                     <div class="card-info">
-                        <p><strong>Periodo:</strong> 1500 a.C. - 400 a.C.</p>
-                        <p><strong>Región:</strong> Veracruz y Tabasco</p>
-                        <p><strong>Capital:</strong> San Lorenzo / La Venta</p>
-                        <p><strong>Lengua:</strong> Mixe-zoque</p>
-                        <p><strong>Descripción:</strong> Considerados la cultura madre de Mesoamérica, famosos por sus cabezas colosales y avanzada organización social.</p>
-                        <a href="~/dioses?civilizacion=olmecas" class="btn-dioses">Ver dioses</a>
+                        <p><strong>Periodo:</strong> @civilizaciones.Periodo</p>
+                        <p><strong>Región:</strong> @civilizaciones.Region</p>
+                        <p><strong>Capital:</strong> @civilizaciones.Capital</p>
+                        <p><strong>Lengua:</strong>@civilizaciones.Lengua</p>
+                        <p><strong>Descripción:</strong>@civilizaciones.Descripcion</p>
+                        <a href="~/Home/Dioses/@civilizaciones.Nombre" class="btn-dioses">Ver dioses</a>
                     </div>
                 </div>
             </div>
+        }      
+        <!-- Más cards según la base de datos -->
+    </div>
 
-            <div class="card">
-                <img src="~/imagenes/mayas.jpg" alt="Mayas">
-                <div class="card-body">
-                    <h3>Mayas</h3>
-                    <button class="btn-toggle-info"><i class="fa-solid fa-chevron-down"></i> Información</button>
-                    <div class="card-info">
-                        <p><strong>Periodo:</strong> 2000 a.C. - 1500 d.C.</p>
-                        <p><strong>Región:</strong> Yucatán, Chiapas, Guatemala, Belice, Honduras</p>
-                        <p><strong>Capital:</strong> Tikal / Palenque</p>
-                        <p><strong>Lengua:</strong> Maya</p>
-                        <p><strong>Descripción:</strong> Destacados por su astronomía, escritura jeroglífica y arquitectura monumental.</p>
-                        <a href="~/dioses?civilizacion=mayas" class="btn-dioses">Ver dioses</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <img src="~/imagenes/mexicas.jpg" alt="Mexicas">
-                <div class="card-body">
-                    <h3>Mexicas</h3>
-                    <button class="btn-toggle-info"><i class="fa-solid fa-chevron-down"></i> Información</button>
-                    <div class="card-info">
-                        <p><strong>Periodo:</strong> 1300 - 1521 d.C.</p>
-                        <p><strong>Región:</strong> Valle de México</p>
-                        <p><strong>Capital:</strong> Tenochtitlán</p>
-                        <p><strong>Lengua:</strong> Náhuatl</p>
-                        <p><strong>Descripción:</strong> Fundadores de Tenochtitlán, con un complejo panteón de dioses y guerreros.</p>
-                        <a href="~/dioses?civilizacion=mexicas" class="btn-dioses">Ver dioses</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Más cards según la base de datos -->
-        </div>
-
-        <div class="decorative-border"></div>
-    </section>
-</main>
-
+    <div class="decorative-border"></div>
+</section>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const buttons = document.querySelectorAll('.btn-toggle-info');

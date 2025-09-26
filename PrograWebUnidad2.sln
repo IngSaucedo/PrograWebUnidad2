@@ -11,7 +11,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Practica 3", "Practica 3\Pr
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Practica 4", "Practica 4\Practica 4.csproj", "{D76C6252-1B7F-4022-B661-81B98DF58558}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Practica 5 - Tarea", "Practica 5 - Tarea\Practica 5 - Tarea.csproj", "{D6F71591-F283-416B-81D0-53E39CB150A9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Practica 5Tarea", "Practica 5 - Tarea\Practica 5Tarea.csproj", "{D6F71591-F283-416B-81D0-53E39CB150A9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

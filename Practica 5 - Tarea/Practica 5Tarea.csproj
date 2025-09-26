@@ -4,12 +4,11 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>Practica_5___Tarea</RootNamespace>
+    <RootNamespace>Practica_5Tarea</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
     <Folder Include="Models\Entities\" />
-    <Folder Include="Models\ViewModels\" />
   </ItemGroup>
 
   <ItemGroup>
